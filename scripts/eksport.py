@@ -38,7 +38,7 @@ WARSAW = ZoneInfo("Europe/Warsaw")
 PAGE = 500
 
 CSV_FIELDS = [
-    "id", "slug", "title", "dtstart", "dtend", "venue_name", "address",
+    "id", "slug", "url", "title", "dtstart", "dtend", "venue_name", "address",
     "price", "ticket_url", "poster_url", "category_name", "fb_id",
     "status", "series_slug", "series_name", "published_at",
     "created_at", "updated_at",
@@ -53,7 +53,20 @@ SECRET_PATTERNS = [
 
 
 def clean_event(event):
-    event = dict(event)
+    # Dokładamy url strony wydarzenia na kawak.pl (pochodna sluga),
+    # zaraz za polem slug, żeby był widoczny na początku rekordu.
+    slug = event.get("slug")
+    url = f"https://kawak.pl/events/{slug}" if slug else None
+    rebuilt = {}
+    for key, value in event.items():
+        if key == "url":
+            continue
+        rebuilt[key] = value
+        if key == "slug":
+            rebuilt["url"] = url
+    if "url" not in rebuilt:
+        rebuilt["url"] = url
+    event = rebuilt
     content = event.get("content")
     if isinstance(content, str):
         for pattern, repl in SECRET_PATTERNS:
@@ -200,8 +213,10 @@ def write_all(events):
         "- [wydarzenia.csv](wydarzenia.csv) — wszystkie wydarzenia w jednym pliku",
         "  CSV (bez opisów), do arkusza kalkulacyjnego.",
         "- Pliki JSON zawierają pełne pola: tytuł, daty, miejsce, adres, cenę,",
-        "  kategorię, opis organizatora, link do biletów/wydarzenia i `poster_url`",
-        "  (link do plakatu na kawak.pl; same plakaty nie są w repozytorium).",
+        "  kategorię, opis organizatora, link do biletów/wydarzenia, `poster_url`",
+        "  (link do plakatu na kawak.pl; same plakaty nie są w repozytorium)",
+        "  oraz `url` — link do strony wydarzenia na kawak.pl",
+        "  (`https://kawak.pl/events/<slug>`, jest też kolumną w CSV).",
         "",
         "## Aktualizacja",
         "",

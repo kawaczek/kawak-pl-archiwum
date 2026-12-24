@@ -8,7 +8,7 @@ kolejnych przenosinach.
 ## Zawartość
 
 - **7545 wydarzeń**, zakres dat: 2024-12-01 – 2027-11-21
-- Ostatnia aktualizacja: 2026-12-24 10:31:00 (Europe/Warsaw)
+- Ostatnia aktualizacja: 2026-12-24 10:35:54 (Europe/Warsaw)
 - Pliki JSON podzielone na miesiące: `wydarzenia/RRRR/MM.json`,
   np. [wydarzenia/2025/03.json](wydarzenia/2025/03.json) — tylko
   miesiące, w których są wydarzenia.
@@ -21,8 +21,10 @@ kolejnych przenosinach.
 - [wydarzenia.csv](wydarzenia.csv) — wszystkie wydarzenia w jednym pliku
   CSV (bez opisów), do arkusza kalkulacyjnego.
 - Pliki JSON zawierają pełne pola: tytuł, daty, miejsce, adres, cenę,
-  kategorię, opis organizatora, link do biletów/wydarzenia i `poster_url`
-  (link do plakatu na kawak.pl; same plakaty nie są w repozytorium).
+  kategorię, opis organizatora, link do biletów/wydarzenia, `poster_url`
+  (link do plakatu na kawak.pl; same plakaty nie są w repozytorium)
+  oraz `url` — link do strony wydarzenia na kawak.pl
+  (`https://kawak.pl/events/<slug>`, jest też kolumną w CSV).
 
 ## Aktualizacja
 
